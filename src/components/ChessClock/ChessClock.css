@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+.chess-clock {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 160px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #2e2e2e;
+  background: #1a1a1a;
+  user-select: none;
+}
+
+.clock-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 16px;
+  background: #222;
+  transition: background 0.25s ease;
+  overflow: hidden;
+}
+
+.clock-face.active {
+  background: #1e2a1e;
+}
+
+.clock-face.active.low {
+  background: #2a2210;
+}
+
+.clock-face.active.critical {
+  background: #2a1212;
+}
+
+.clock-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #555;
+  text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.clock-face.active .clock-label {
+  color: #779556;
+}
+
+.clock-face.active.low .clock-label {
+  color: #b8861a;
+}
+
+.clock-face.active.critical .clock-label {
+  color: #c04040;
+}
+
+.clock-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: #444;
+  letter-spacing: -1px;
+  transition: color 0.25s ease;
+  line-height: 1;
+}
+
+.clock-face.active .clock-time {
+  color: #e8e8e8;
+}
+
+.clock-face.active.low .clock-time {
+  color: #f0a830;
+}
+
+.clock-face.active.critical .clock-time {
+  color: #e05050;
+  animation: critical-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes critical-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.6; }
+}
+
+/* Pulsing ring for critical time */
+.clock-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  border: 2px solid rgba(200, 50, 50, 0.3);
+  animation: ring-pulse 0.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.7; }
+}
+
+/* Turn indicator divider */
+.clock-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  background: #161616;
+  border-top: 1px solid #2a2a2a;
+  border-bottom: 1px solid #2a2a2a;
+  position: relative;
+}
+
+.clock-turn-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
